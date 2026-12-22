@@ -1,7 +1,1 @@
-Prajwal Khandait is an AI and Machine Learning engineer.
-
-He builds AI applications like chatbots, NLP systems,
-and intelligent automation tools.
-
-He enjoys working with Python, Machine Learning,
-Natural Language Processing and AI systems.
+Prajwal Khandait builds Python backends and computer vision systems. He graduated in 2026 with a B.Tech in Computer Science and Engineering (AI & ML). He is open to full-time backend and applied AI roles in India.

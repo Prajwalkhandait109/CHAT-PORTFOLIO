@@ -11,7 +11,7 @@ project_root = os.path.dirname(current_dir)
 files = [
     os.path.join(project_root, "data/about.txt"),
     os.path.join(project_root, "data/skills.txt"),
-    os.path.join(project_root, "data/projects.txt"),
+    os.path.join(project_root, "data/projects.json"),
     os.path.join(project_root, "data/experience.txt")
 ]
 

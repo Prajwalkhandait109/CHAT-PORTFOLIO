@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Face AI",
+    "summary": "Prajwal queued images with RabbitMQ so the app could keep running during face recognition. A worker searched the requesting organization’s enrolled faces and returned matches by callback. Model inference averaged 0.79 seconds, excluding queue time and callback delivery.",
+    "tags": ["Python", "RabbitMQ", "Computer vision"],
+    "keywords": ["recognition", "inference", "latency", "callbacks", "faces"]
+  },
+  {
+    "title": "Order Recorder",
+    "summary": "When network storage went offline, the recorder saved footage locally while disk space was available. It synced the files after the connection returned. The system handled over 200 recordings a day across more than 20 installations.",
+    "tags": ["Video recording", "Storage", "Offline sync"],
+    "keywords": ["recordings", "outages", "footage", "installations", "recorder"]
+  },
+  {
+    "title": "AI Gateway",
+    "summary": "Prajwal tracked people across frames and added a margin around the counting line to reduce double counts. YOLOv8 ran at 7–9 FPS on a Raspberry Pi 4 CPU using ONNX Runtime with 256 × 256 inputs.",
+    "tags": ["YOLOv8", "Raspberry Pi", "ONNX Runtime"],
+    "keywords": ["counter", "counting", "tracking", "fps", "edge", "people"]
+  },
+  {
+    "title": "Video to Text Generator",
+    "summary": "This project converts spoken audio in videos into transcripts. It uses speech recognition and natural language processing to handle different audio formats and languages.",
+    "tags": ["Python", "Speech recognition", "NLP"],
+    "keywords": ["transcription", "transcribe", "transcripts"]
+  },
+  {
+    "title": "YouTube Video Summarizer",
+    "summary": "The summarizer extracts transcripts from YouTube videos and uses a language model to condense them into short summaries.",
+    "tags": ["Python", "YouTube API", "LLM"],
+    "keywords": ["summarization", "summary", "summarise", "summaries"]
+  },
+  {
+    "title": "Mining Industry Law Chatbot",
+    "summary": "The chatbot retrieves relevant passages about mining regulations and uses them as context when answering legal questions. This approach is called retrieval-augmented generation (RAG).",
+    "tags": ["FastAPI", "LangChain", "RAG"],
+    "keywords": ["regulations", "laws", "legal", "retrieval"]
+  }
+]

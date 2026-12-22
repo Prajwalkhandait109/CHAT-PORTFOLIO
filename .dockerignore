@@ -1,0 +1,16 @@
+**
+!requirements.txt
+!backend/
+backend/*
+!backend/main.py
+!backend/config.py
+!backend/chatbot.py
+!backend/portfolio.py
+!data/
+!data/*.txt
+!data/projects.json
+!frontend/
+!frontend/*.html
+!frontend/app.js
+!frontend/styles.css
+!frontend/favicon.svg

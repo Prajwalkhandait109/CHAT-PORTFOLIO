@@ -23,7 +23,7 @@ if GROQ_API_KEY:
         logger.error(f"Failed to initialize enhanced chatbot: {e}")
         # Fallback to original chatbot if enhanced version fails
         try:
-            from chatbot import ask_bot
+            from legacy_chatbot import ask_bot
             logger.info("Falling back to original chatbot")
         except ImportError:
             logger.error("Neither enhanced nor original chatbot available")
@@ -75,7 +75,7 @@ def chat(question: str):
             return result
         else:
             # Fallback to original chatbot
-            from chatbot import ask_bot
+            from legacy_chatbot import ask_bot
             response = ask_bot(question)
             return {"response": response}
             
