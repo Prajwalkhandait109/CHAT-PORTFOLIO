@@ -1,15 +1,5 @@
-Skills
-
-Programming
-Python
-JavaScript
-
-AI/ML
-Machine Learning
-Natural Language Processing
-Transformers
-
-Tools
-Flask
-FastAPI
-Git
+Backend development — Python, FastAPI, Flask, PostgreSQL, RabbitMQ and Redis.
+Computer vision — OpenCV, YOLOv8, ONNX Runtime and FFmpeg.
+Language processing — NLP, transformers and retrieval-augmented generation (RAG).
+Deployment and storage — Docker, Linux, MinIO and AWS Amplify.
+Web development — JavaScript and Next.js.

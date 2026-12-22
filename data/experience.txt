@@ -1,0 +1,1 @@
+Prajwal is a Software Developer Intern at IAM Pvt. Ltd. His work includes Face AI, Order Recorder and AI Gateway. He has built asynchronous image processing services, video recording systems that handle storage outages and people counters that run on a Raspberry Pi.

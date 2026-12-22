@@ -44,3 +44,13 @@ Thumbs.db
 
 # Database/vector store
 db/
+
+# Local environments and caches
+.venv/
+venv/
+.env.*
+!.env.example
+.pytest_cache/
+.ruff_cache/
+coverage.xml
+.coverage

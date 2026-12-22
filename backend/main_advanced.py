@@ -89,7 +89,7 @@ def chat(question: str, use_advanced_rag: Optional[bool] = None):
             return result
         else:
             # Fallback to original chatbot
-            from chatbot import ask_bot
+            from legacy_chatbot import ask_bot
             response = ask_bot(question)
             return {"response": response}
             

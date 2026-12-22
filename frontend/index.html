@@ -1,136 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prajwal's AI Portfolio Assistant</title>
-  <meta name="description"
-    content="Chat with Prajwal's AI portfolio assistant to learn about his skills, projects, experience, and certifications." />
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Prajwal Khandait’s Python backend and computer vision work, including Face AI, Order Recorder and AI Gateway.">
+  <title>Chat · Prajwal Khandait</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
 </head>
-
 <body>
-
-  <!-- Sidebar Overlay (mobile) -->
-  <div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-  <!-- Sidebar -->
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-      <button class="new-chat-btn" id="newChatBtn">
-        <svg viewBox="0 0 24 24">
-          <line x1="12" y1="5" x2="12" y2="19"></line>
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-        </svg>
-        New Chat
-      </button>
+  <header class="top">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="32" height="32"> Prajwal Khandait</a>
+    <nav aria-label="Portfolio">
+      <a href="/" aria-current="page">Chat</a>
+      <a href="/projects.html">Projects</a>
+      <a class="github" href="https://github.com/Prajwalkhandait109" aria-label="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 22v-4c-4 1-4-2-6-2m12 6v-4a4 4 0 0 0-1-3c3-.3 6-1.4 6-6a5 5 0 0 0-1.5-3.5A5 5 0 0 0 18 2l-4 1.5a14 14 0 0 0-4 0L6 2a5 5 0 0 0-.5 3.5A5 5 0 0 0 4 9c0 4.6 3 5.7 6 6a4 4 0 0 0-1 3"/></svg><span>GitHub</span></a>
+    </nav>
+  </header>
+  <main class="chat">
+    <noscript>Chat needs JavaScript. You can still <a href="/projects.html">browse the projects</a>.</noscript>
+    <div class="intro" id="intro">
+      <canvas id="wave" width="640" height="176" aria-hidden="true"></canvas>
+      <h1>Hi, I’m <em>Prajwal.</em></h1>
+      <p>I build Python backends and computer vision systems.</p>
     </div>
-
-    <div class="sidebar-content">
-      <div class="sidebar-section-title">Suggested Topics</div>
-      <div id="sidebarTopics"></div>
-    </div>
-
-    <div class="sidebar-footer">
-      <div class="sidebar-footer-item">
-        <div class="user-avatar">P</div>
-        <span>Prajwal's Portfolio</span>
+    <div class="thread" id="thread" hidden>
+      <div class="toolbar">
+        <h1>Portfolio chat</h1>
+        <button id="reset" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New chat</button>
       </div>
+      <section id="messages" role="log" aria-label="Conversation" aria-live="polite"></section>
+      <div id="pending" role="status" hidden>Finding an answer…</div>
     </div>
-  </aside>
-
-  <!-- Main Area -->
-  <main class="main">
-    <!-- Top Bar -->
-    <div class="topbar">
-      <button class="menu-toggle" id="menuToggle">
-        <svg viewBox="0 0 24 24">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
-      <span class="model-name">Prajwal's AI Assistant</span>
-      <div class="topbar-nav">
-        <a href="projects.html" class="topbar-projects-link" title="View Projects">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-            <line x1="8" y1="21" x2="16" y2="21" />
-            <line x1="12" y1="17" x2="12" y2="21" />
-          </svg>
-          Projects
-        </a>
-      </div>
-    </div>
-
-    <!-- Chat Container -->
-    <div class="chat-container" id="chatContainer">
-      <div class="chat-messages" id="chatMessages">
-        <!-- Welcome screen -->
-        <div class="welcome" id="welcomeScreen">
-          <div class="welcome-logo">
-            <svg viewBox="0 0 24 24">
-              <path
-                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
-            </svg>
-          </div>
-          <h1>Prajwal's AI Portfolio</h1>
-          <p>Ask me anything about Prajwal's skills, projects, experience, and certifications. I'm powered by AI and
-            ready to help!</p>
-
-          <div class="suggestions" id="suggestions">
-            <button class="suggestion-chip" data-question="What are Prajwal's top skills?">
-              <span class="chip-icon">💡</span>
-              <span>What are Prajwal's top skills?</span>
-            </button>
-            <button class="suggestion-chip" data-question="Tell me about Prajwal's projects">
-              <span class="chip-icon">🚀</span>
-              <span>Tell me about Prajwal's projects</span>
-            </button>
-            <button class="suggestion-chip" data-question="What is Prajwal's work experience?">
-              <span class="chip-icon">💼</span>
-              <span>What is Prajwal's work experience?</span>
-            </button>
-            <button class="suggestion-chip" data-question="Does Prajwal have any certifications?">
-              <span class="chip-icon">🏆</span>
-              <span>Does Prajwal have any certifications?</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Input Area -->
-    <div class="input-area">
-      <div class="input-wrapper">
-        <div class="input-box" id="inputBox">
-          <textarea id="userInput" rows="1" placeholder="Ask about Prajwal's portfolio..."
-            autocomplete="off"></textarea>
-          <button class="send-btn" id="sendBtn" title="Send message">
-            <svg viewBox="0 0 24 24">
-              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
-            </svg>
+    <div class="controls">
+      <form id="composer">
+        <textarea id="question" rows="2" maxlength="1000" required aria-label="Your question" placeholder="Ask about my work, skills or experience…"></textarea>
+        <button id="send" aria-label="Send question" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+      </form>
+      <div id="starters">
+        <h2>Suggested questions</h2>
+        <div class="suggestions">
+          <button type="button" data-question="What projects has Prajwal built?">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 11h18"/></svg>Explore my projects<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg>
+          </button>
+          <button type="button" data-question="What is Prajwal’s work experience?">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 7V4h8v3M3 11l9 3 9-3M12 12v4"/></svg>Work experience<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg>
+          </button>
+          <button type="button" data-question="What is Prajwal’s tech stack?">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Technical skills<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg>
+          </button>
+          <button type="button" data-question="How does Face AI work?">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M8 9v2m8-2v2M9 15q3 3 6 0"/></svg>How Face AI works<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg>
           </button>
         </div>
-        <div class="input-footer">
-          Powered by Groq AI &bull; Llama 3.3 70B
-        </div>
       </div>
+      <p class="notice">Questions may be sent to Groq for AI answers. Please leave out personal information.</p>
     </div>
   </main>
-
-  <!-- Error Toast -->
-  <div class="error-toast" id="errorToast"></div>
-
-  <script src="app.js"></script>
+  <footer>
+    <span>Open to full-time roles in India</span>
+    <a href="https://www.linkedin.com/in/prajwal-khandait-03a1a2256/">LinkedIn <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    <a href="https://portfolio-pjk7pd.amplify.app/Prajwal_Khandait_Resume.pdf">Résumé <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  </footer>
+  <script src="/app.js"></script>
 </body>
-
 </html>
